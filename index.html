@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Public regulatory disclosure, drug licence verification, registered pharmacist profile, and medicine stock status portal for XXXXXXXX Medical Store as per UP FSDA Circular FSDA/OC/2026-27/3208.">
+  <title>XXXXXXXX Medical Store — FSDA Compliant Disclosure Portal</title>
+
+  <!-- Tailwind CSS v3 Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            clinical: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              600: '#0d7477',
+              700: '#0f5e66',
+              800: '#0f4c5c',
+              900: '#0b3948',
+            }
+          },
+          fontFamily: {
+            sans: [
+              'Inter',
+              'system-ui',
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"Segoe UI"',
+              'Roboto',
+              '"Helvetica Neue"',
+              'Arial',
+              'sans-serif'
+            ]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --header-offset: 5.5rem;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--header-offset);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Skip link for keyboard accessibility */
+    .skip-link {
+      position: absolute;
+      inset-block-start: -100%;
+      inset-inline-start: 1rem;
+      z-index: 100;
+      padding: 0.65rem 1rem;
+      background-color: #0b3948;
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 0.5rem;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      inset-block-start: 0.75rem;
+      outline: 3px solid #059669;
+      outline-offset: 2px;
+    }
+
+    /* Consistent high-contrast keyboard focus rings */
+    :focus-visible {
+      outline: 2px solid #0f5e66;
+      outline-offset: 2px;
+    }
+
+    /* Mobile popover menu positioning & fallback */
+    #mobile-nav-menu {
+      position: fixed;
+      inset: auto;
+      inset-block-start: 4.5rem;
+      inset-inline-end: 1rem;
+      inline-size: min(86dvw, 20rem);
+      max-block-size: calc(100dvh - 5.5rem);
+      overflow-y: auto;
+      margin: 0;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      background-color: #ffffff;
+      box-shadow: 0 20px 25px -5px rgb(15 23 42 / 0.12), 0 8px 10px -6px rgb(15 23 42 / 0.08);
+    }
+
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    [popover]:is(:popover-open, .\:popover-open) {
+      display: block;
+    }
+
+    #mobile-nav-menu::backdrop {
+      background-color: rgb(15 23 42 / 0.25);
+    }
+
+    /* Horizontal scroll table container */
+    .table-scroll-region {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .table-scroll-region:focus-visible {
+      outline: 2px solid #0f5e66;
+      outline-offset: 2px;
+    }
+
+    /* Print styling for Billing Counter QR Standee */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+
+      .no-print,
+      header,
+      #hero,
+      #licence,
+      #pharmacist,
+      #stock-list,
+      #grievance {
+        display: none !important;
+      }
+
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+
+      #counter-qr {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      .print-standee-card {
+        border: 2px solid #0f4c5c !important;
+        border-radius: 16px !important;
+        padding: 2rem !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        break-inside: avoid;
+      }
+
+      .print-only-header {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-clinical-100 selection:text-clinical-900">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- 1. Sticky Header / Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex min-w-0 flex-wrap items-center gap-2.5">
+        <a href="#hero" class="flex items-center gap-2.5 rounded-md text-slate-900 no-underline">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-clinical-800 text-white" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </span>
+          <span class="truncate text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+            XXXXXXXX Medical Store
+          </span>
+        </a>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
+          FSDA Compliant Disclosure Portal
+        </span>
+      </div>
+
+      <!-- Desktop Jump Links -->
+      <nav aria-label="Primary" class="shrink-0">
+        <ul class="hidden items-center gap-1 lg:flex">
+          <li>
+            <a href="#licence" class="rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-clinical-50 hover:text-clinical-800">Licence</a>
+          </li>
+          <li>
+            <a href="#pharmacist" class="rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-clinical-50 hover:text-clinical-800">Pharmacist</a>
+          </li>
+          <li>
+            <a href="#stock-list" class="rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-clinical-50 hover:text-clinical-800">Stock List</a>
+          </li>
+          <li>
+            <a href="#counter-qr" class="rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-clinical-50 hover:text-clinical-800">Counter QR</a>
+          </li>
+          <li>
+            <a href="#grievance" class="rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-clinical-50 hover:text-clinical-800">Grievance</a>
+          </li>
+        </ul>
+
+        <!-- Mobile Menu Trigger (Native Popover) -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 lg:hidden"
+          popovertarget="mobile-nav-menu"
+          popovertargetaction="toggle"
+          aria-controls="mobile-nav-menu"
+          aria-label="Open section navigation menu"
+        >
+          <svg class="h-4 w-4 text-clinical-800" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Sections</span>
+        </button>
+
+        <ul id="mobile-nav-menu" popover="auto" class="space-y-1">
+          <li>
+            <a href="#licence" class="mobile-nav-link block rounded-md px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-clinical-50 hover:text-clinical-800">Licence</a>
+          </li>
+          <li>
+            <a href="#pharmacist" class="mobile-nav-link block rounded-md px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-clinical-50 hover:text-clinical-800">Pharmacist</a>
+          </li>
+          <li>
+            <a href="#stock-list" class="mobile-nav-link block rounded-md px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-clinical-50 hover:text-clinical-800">Stock List</a>
+          </li>
+          <li>
+            <a href="#counter-qr" class="mobile-nav-link block rounded-md px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-clinical-50 hover:text-clinical-800">Counter QR</a>
+          </li>
+          <li>
+            <a href="#grievance" class="mobile-nav-link block rounded-md px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-clinical-50 hover:text-clinical-800">Grievance</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="mx-auto max-w-6xl space-y-10 px-4 py-6 sm:px-6 sm:py-10">
+
+    <!-- 2. Hero Section -->
+    <section id="hero" aria-labelledby="store-heading" class="overflow-hidden rounded-2xl border border-clinical-700/15 bg-gradient-to-br from-clinical-900 via-clinical-800 to-clinical-700 text-white shadow-sm">
+      <div class="grid gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+        <div class="space-y-4 lg:col-span-8">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/40 bg-emerald-500/20 px-3 py-1 text-xs font-semibold tracking-wide text-emerald-100">
+              <svg class="h-3.5 w-3.5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              Last Stock Updated: DD MMM YYYY
+            </span>
+            <span class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-clinical-50">
+              Public Information &amp; Regulatory Disclosure
+            </span>
+          </div>
+
+          <h1 id="store-heading" class="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
+            XXXXXXXX Medical Store
+          </h1>
+
+          <p class="max-w-2xl text-sm leading-relaxed text-clinical-50/90 sm:text-base">
+            Licensed retail pharmacy statutory disclosure portal providing verified drug licence particulars, on-duty registered pharmacist details, public medicine stock status, and official grievance channels.
+          </p>
+
+          <dl class="grid gap-3 pt-1 text-sm sm:grid-cols-2">
+            <div class="flex items-start gap-2.5 rounded-xl border border-white/15 bg-white/10 p-3.5">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-clinical-100">Store Address</dt>
+                <dd class="mt-0.5 font-medium text-white">XXXXXXXX</dd>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5 rounded-xl border border-white/15 bg-white/10 p-3.5">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-clinical-100">Daily Opening Hours</dt>
+                <dd class="mt-0.5 font-medium text-white">XX:XX AM – XX:XX PM</dd>
+              </div>
+            </div>
+          </dl>
+        </div>
+
+        <div class="flex flex-col gap-3 rounded-xl border border-white/15 bg-white/10 p-5 lg:col-span-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-200">
+            Direct Store Enquiry
+          </p>
+          <p class="text-xs leading-relaxed text-clinical-50/90">
+            Contact the pharmacy counter directly to verify medicine availability or regulatory records.
+          </p>
+          <a
+            href="tel:+91XXXXXXXXXX"
+            class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-clinical-900 shadow-sm transition-colors hover:bg-clinical-50"
+          >
+            <svg class="h-4 w-4 text-clinical-800" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Call +91 XXXXXXXXXX
+          </a>
+          <a
+            href="https://wa.me/91XXXXXXXXXX"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-emerald-400/50 bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700"
+          >
+            <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            WhatsApp +91 XXXXXXXXXX
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Drug Licence & Regulatory Details Card (Grid) -->
+    <section id="licence" aria-labelledby="licence-heading" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-clinical-700">Statutory Disclosures</p>
+          <h2 id="licence-heading" class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">
+            Drug Licence &amp; Regulatory Details
+          </h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+          <svg class="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          Drugs &amp; Cosmetics Act, 1940 Compliance
+        </span>
+      </div>
+
+      <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600">Firm Name</dt>
+          <dd class="mt-1.5 text-base font-semibold text-slate-900">XXXXXXXX</dd>
+        </div>
+
+        <div class="rounded-xl border border-clinical-700/20 bg-clinical-50/60 p-4">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-clinical-800">Form 20 (Retail Drug Licence)</dt>
+          <dd class="mt-1.5 font-mono text-base font-bold text-clinical-900">XX-XXX-20-XXXXXX</dd>
+        </div>
+
+        <div class="rounded-xl border border-clinical-700/20 bg-clinical-50/60 p-4">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-clinical-800">Form 21 (Biological/Schedule C)</dt>
+          <dd class="mt-1.5 font-mono text-base font-bold text-clinical-900">XX-XXX-21-XXXXXX</dd>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600">Licence Holder Name</dt>
+          <dd class="mt-1.5 text-base font-semibold text-slate-900">XXXXXXXX</dd>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600">Licensed Premises Address</dt>
+          <dd class="mt-1.5 text-base font-semibold text-slate-900">XXXXXXXX</dd>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600">GSTIN</dt>
+          <dd class="mt-1.5 font-mono text-base font-semibold text-slate-900">XXXXXXXXXXXXXXX</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 4. Registered Pharmacist Profile Card -->
+    <section id="pharmacist" aria-labelledby="pharmacist-heading" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-clinical-700">Qualified Personnel</p>
+          <h2 id="pharmacist-heading" class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">
+            Registered Pharmacist Profile
+          </h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+          <span class="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true"></span>
+          Active / Valid till DD-MM-YYYY
+        </span>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-12 md:items-center">
+        <!-- Blank Portrait Photo Box -->
+        <div class="md:col-span-4 lg:col-span-3">
+          <div
+            class="mx-auto flex aspect-[3/4] w-44 flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-100 p-4 text-center text-slate-600 sm:w-48"
+            role="img"
+            aria-label="Pharmacist photo placeholder"
+          >
+            <svg class="mb-2 h-10 w-10 text-slate-400" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span class="text-sm font-semibold text-slate-700">[Pharmacist Photo]</span>
+            <span class="mt-1 text-xs text-slate-500">Passport Size Portrait</span>
+          </div>
+        </div>
+
+        <!-- Pharmacist Details -->
+        <div class="md:col-span-8 lg:col-span-9">
+          <dl class="grid gap-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600">Full Name</dt>
+              <dd class="mt-1 text-base font-bold text-slate-900">XXXXXXXX</dd>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600">Qualification</dt>
+              <dd class="mt-1 text-base font-semibold text-slate-900">D.Pharm / B.Pharm</dd>
+            </div>
+
+            <div class="rounded-xl border border-clinical-700/20 bg-clinical-50/60 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-clinical-800">UP State Pharmacy Council Registration No.</dt>
+              <dd class="mt-1 font-mono text-base font-bold text-clinical-900">UPSPC-XXXXX</dd>
+            </div>
+
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-emerald-900">Validity Status</dt>
+              <dd class="mt-1 text-base font-semibold text-emerald-900">Active / Valid till DD-MM-YYYY</dd>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:col-span-2">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600">Duty Timings</dt>
+              <dd class="mt-1 text-base font-semibold text-slate-900">XX:XX AM – XX:XX PM</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Public Medicine Stock List (Interactive Table) -->
+    <section id="stock-list" aria-labelledby="stock-heading" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="mb-4 border-b border-slate-100 pb-4">
+        <p class="text-xs font-semibold uppercase tracking-wider text-clinical-700">Public Availability Disclosure</p>
+        <h2 id="stock-heading" class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">
+          Public Medicine Stock List
+        </h2>
+      </div>
+
+      <!-- Mandatory Regulatory Update Note -->
+      <div class="mb-6 flex items-start gap-3 rounded-xl border border-clinical-700/20 bg-clinical-50 p-4 text-sm text-clinical-900" role="note">
+        <svg class="mt-0.5 h-5 w-5 shrink-0 text-clinical-700" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <p class="font-medium leading-relaxed">
+          Updated every 7 days as per UP FSDA Circular FSDA/OC/2026-27/3208. Next scheduled update: <strong class="font-bold">DD MMM YYYY</strong>.
+        </p>
+      </div>
+
+      <!-- Search & Category Filter Controls -->
+      <search class="mb-5">
+        <div class="grid gap-4 sm:grid-cols-12 sm:items-end">
+          <div class="sm:col-span-7">
+            <label for="stock-search" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Search Medicines
+            </label>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </span>
+              <input
+                id="stock-search"
+                type="search"
+                placeholder="Search medicine name, generic salt, or category..."
+                class="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-500 focus:border-clinical-700"
+              >
+            </div>
+          </div>
+
+          <div class="sm:col-span-3">
+            <label for="category-filter" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Category
+            </label>
+            <select
+              id="category-filter"
+              class="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:border-clinical-700"
+            >
+              <option value="All">All</option>
+              <option value="Fever &amp; Pain">Fever &amp; Pain</option>
+              <option value="Antibiotics">Antibiotics</option>
+              <option value="Cardiac/BP">Cardiac/BP</option>
+              <option value="Diabetes">Diabetes</option>
+              <option value="First Aid">First Aid</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <button
+              type="button"
+              id="reset-filters-btn"
+              class="min-h-[44px] w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </search>
+
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+        <p id="stock-results-count" aria-live="polite" class="font-medium">
+          Showing 6 of 6 placeholder stock entries
+        </p>
+        <p class="sm:hidden">Swipe table horizontally to view all columns &rarr;</p>
+      </div>
+
+      <!-- Horizontally Scrollable Table Region -->
+      <div
+        tabindex="0"
+        role="region"
+        aria-labelledby="stock-table-caption"
+        class="table-scroll-region rounded-xl border border-slate-200"
+      >
+        <table class="w-full min-w-[680px] border-collapse text-left text-sm">
+          <caption id="stock-table-caption" class="sr-only">
+            Public medicine stock list placeholder entries showing medicine brand, generic salt, category, pack size, stock status, and MRP.
+          </caption>
+          <thead class="border-b border-slate-200 bg-slate-100 text-xs font-semibold uppercase tracking-wider text-slate-700">
+            <tr>
+              <th scope="col" class="px-4 py-3.5">Medicine Brand</th>
+              <th scope="col" class="px-4 py-3.5">Generic Salt</th>
+              <th scope="col" class="px-4 py-3.5">Category</th>
+              <th scope="col" class="px-4 py-3.5">Pack Size</th>
+              <th scope="col" class="px-4 py-3.5">Stock Status</th>
+              <th scope="col" class="px-4 py-3.5 text-right">MRP</th>
+            </tr>
+          </thead>
+          <tbody id="stock-table-body" class="divide-y divide-slate-200 bg-white">
+            <!-- Rendered by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Billing Counter QR Code Section -->
+    <section id="counter-qr" aria-labelledby="qr-heading" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 print-standee-card">
+      <div class="print-only-header mb-4 hidden border-b border-slate-200 pb-4 text-center">
+        <p class="text-xs font-bold uppercase tracking-widest text-clinical-800">FSDA Compliant Disclosure Portal</p>
+        <p class="mt-1 text-2xl font-bold text-slate-900">XXXXXXXX Medical Store</p>
+        <p class="mt-1 text-xs text-slate-600">
+          Form 20: XX-XXX-20-XXXXXX &bull; Form 21: XX-XXX-21-XXXXXX
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-12 md:items-center">
+        <div class="space-y-3 md:col-span-7">
+          <p class="text-xs font-semibold uppercase tracking-wider text-clinical-700 no-print">In-Store Compliance Display</p>
+          <h2 id="qr-heading" class="text-xl font-bold text-slate-900 sm:text-2xl">
+            Billing Counter QR Code
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-700">
+            Scan this QR code at the billing counter to open the live regulatory disclosure page, verify Form 20 &amp; Form 21 drug licences, check the registered pharmacist on duty, and view the latest stock update.
+          </p>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700">
+            <span class="font-semibold text-slate-900">Portal URL encoded in QR:</span>
+            <span id="qr-target-url" class="mt-1 block break-all font-mono text-clinical-800"></span>
+          </div>
+
+          <div class="pt-1 no-print">
+            <button
+              type="button"
+              id="print-standee-btn"
+              class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-clinical-800 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-clinical-900"
+            >
+              <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              Print Counter Standee
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center md:col-span-5">
+          <div class="flex w-full max-w-[260px] flex-col items-center rounded-2xl border-2 border-clinical-800/20 bg-slate-50 p-5 text-center">
+            <div class="flex h-48 w-48 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white p-2">
+              <img
+                id="counter-qr-img"
+                src=""
+                alt="QR code linking to this pharmacy's FSDA Compliant Disclosure Portal"
+                width="180"
+                height="180"
+                class="h-full w-full object-contain"
+              >
+              <!-- Fallback QR graphic if offline or blocked -->
+              <div id="counter-qr-fallback" class="hidden flex-col items-center justify-center text-center text-slate-600">
+                <svg class="h-28 w-28 text-clinical-900" aria-hidden="true" viewBox="0 0 100 100" fill="currentColor">
+                  <rect x="6" y="6" width="28" height="28" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="14" y="14" width="12" height="12"/>
+                  <rect x="66" y="6" width="28" height="28" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="74" y="14" width="12" height="12"/>
+                  <rect x="6" y="66" width="28" height="28" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="14" y="74" width="12" height="12"/>
+                  <rect x="44" y="10" width="8" height="8"/>
+                  <rect x="44" y="26" width="12" height="8"/>
+                  <rect x="10" y="44" width="12" height="8"/>
+                  <rect x="30" y="44" width="16" height="8"/>
+                  <rect x="54" y="44" width="10" height="10"/>
+                  <rect x="72" y="44" width="20" height="8"/>
+                  <rect x="44" y="62" width="10" height="10"/>
+                  <rect x="62" y="62" width="12" height="12"/>
+                  <rect x="82" y="62" width="10" height="10"/>
+                  <rect x="44" y="80" width="14" height="12"/>
+                  <rect x="66" y="82" width="26" height="10"/>
+                </svg>
+                <span class="mt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-700">QR Placeholder Box</span>
+              </div>
+            </div>
+            <p class="mt-3 text-xs font-bold uppercase tracking-wider text-clinical-900">
+              Scan for Licence &amp; Stock Info
+            </p>
+            <p class="mt-0.5 text-[11px] text-slate-600">
+              XXXXXXXX Medical Store
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. Customer Grievance & Official Portals Footer -->
+  <footer id="grievance" class="mt-8 border-t border-slate-200 bg-slate-900 text-slate-200">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <div class="grid gap-8 md:grid-cols-12">
+        <!-- Store Grievance Contact -->
+        <div class="space-y-3 md:col-span-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Customer Grievance Redressal</p>
+          <h2 class="text-lg font-bold text-white">Store Complaint &amp; Feedback Desk</h2>
+          <p class="text-sm leading-relaxed text-slate-300">
+            For billing queries, medicine quality concerns, or regulatory complaints, please contact the store grievance desk directly or escalate to the official government portals listed alongside.
+          </p>
+          <ul class="space-y-2 pt-1 text-sm">
+            <li class="flex items-center gap-2.5">
+              <span class="font-semibold text-slate-400">Email:</span>
+              <a href="mailto:XXXXXXXX@XXXXXX.com" class="font-medium text-emerald-300 underline decoration-emerald-400/50 underline-offset-2 hover:text-emerald-200">
+                XXXXXXXX@XXXXXX.com
+              </a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="font-semibold text-slate-400">Phone:</span>
+              <a href="tel:+91XXXXXXXXXX" class="font-medium text-emerald-300 underline decoration-emerald-400/50 underline-offset-2 hover:text-emerald-200">
+                +91 XXXXXXXXXX
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Official Government Portals -->
+        <div class="md:col-span-7">
+          <h2 class="text-lg font-bold text-white">Official Government &amp; Regulatory Portals</h2>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+            <li>
+              <a
+                href="https://fsdaup.gov.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex flex-col justify-between rounded-xl border border-slate-700 bg-slate-800/70 p-4 transition-colors hover:border-emerald-500/60 hover:bg-slate-800"
+              >
+                <span class="text-sm font-semibold text-white">UP FSDA</span>
+                <span class="mt-1 text-xs font-mono text-emerald-300">fsdaup.gov.in &nearr;</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://jansunwai.up.nic.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex flex-col justify-between rounded-xl border border-slate-700 bg-slate-800/70 p-4 transition-colors hover:border-emerald-500/60 hover:bg-slate-800"
+              >
+                <span class="text-sm font-semibold text-white">UP Jansunwai – Samadhan</span>
+                <span class="mt-1 text-xs font-mono text-emerald-300">jansunwai.up.nic.in &nearr;</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://nppaipdms.gov.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex flex-col justify-between rounded-xl border border-slate-700 bg-slate-800/70 p-4 transition-colors hover:border-emerald-500/60 hover:bg-slate-800"
+              >
+                <span class="text-sm font-semibold text-white">Pharma Jan Samadhan</span>
+                <span class="mt-1 text-xs font-mono text-emerald-300">nppaipdms.gov.in &nearr;</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://consumerhelpline.gov.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex flex-col justify-between rounded-xl border border-slate-700 bg-slate-800/70 p-4 transition-colors hover:border-emerald-500/60 hover:bg-slate-800"
+              >
+                <span class="text-sm font-semibold text-white">National Consumer Helpline</span>
+                <span class="mt-1 text-xs font-mono text-emerald-300">consumerhelpline.gov.in – 1915 &nearr;</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col justify-between gap-2 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
+        <p>XXXXXXXX Medical Store &bull; Public Information &amp; Regulatory Disclosure Portal</p>
+        <p>Ref: UP FSDA Circular FSDA/OC/2026-27/3208 &bull; No login, OTP, or commercial checkout</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Popover polyfill fallback for older browsers
+      if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+        import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js').catch(function () {});
+      }
+
+      // Close mobile popover menu when clicking any jump link
+      var mobileMenu = document.getElementById('mobile-nav-menu');
+      var mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+      mobileNavLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (mobileMenu && typeof mobileMenu.hidePopover === 'function') {
+            try {
+              mobileMenu.hidePopover();
+            } catch (e) {
+              // Ignore if not open
+            }
+          }
+        });
+      });
+
+      // Placeholder medicine stock dataset (zero fake product names or data)
+      var stockItems = [
+        {
+          brand: 'Medicine Brand XXXXX',
+          salt: 'Generic Salt XXXXX',
+          category: 'Fever & Pain',
+          packSize: 'Pack Size (XX Tablets)',
+          status: 'In Stock',
+          mrp: 'MRP: ₹XXX.XX'
+        },
+        {
+          brand: 'Medicine Brand XXXXX',
+          salt: 'Generic Salt XXXXX',
+          category: 'Antibiotics',
+          packSize: 'Pack Size (XX Capsules)',
+          status: 'In Stock',
+          mrp: 'MRP: ₹XXX.XX'
+        },
+        {
+          brand: 'Medicine Brand XXXXX',
+          salt: 'Generic Salt XXXXX',
+          category: 'Cardiac/BP',
+          packSize: 'Pack Size (XX Tablets)',
+          status: 'Low Stock',
+          mrp: 'MRP: ₹XXX.XX'
+        },
+        {
+          brand: 'Medicine Brand XXXXX',
+          salt: 'Generic Salt XXXXX',
+          category: 'Diabetes',
+          packSize: 'Pack Size (XX Tablets)',
+          status: 'In Stock',
+          mrp: 'MRP: ₹XXX.XX'
+        },
+        {
+          brand: 'Medicine Brand XXXXX',
+          salt: 'Generic Salt XXXXX',
+          category: 'First Aid',
+          packSize: 'Pack Size (XXX ml / Unit)',
+          status: 'In Stock',
+          mrp: 'MRP: ₹XXX.XX'
+        },
+        {
+          brand: 'Medicine Brand XXXXX',
+          salt: 'Generic Salt XXXXX',
+          category: 'Fever & Pain',
+          packSize: 'Pack Size (XXX ml Syrup)',
+          status: 'Low Stock',
+          mrp: 'MRP: ₹XXX.XX'
+        }
+      ];
+
+      var searchInput = document.getElementById('stock-search');
+      var categorySelect = document.getElementById('category-filter');
+      var resetBtn = document.getElementById('reset-filters-btn');
+      var tableBody = document.getElementById('stock-table-body');
+      var resultsCountEl = document.getElementById('stock-results-count');
+
+      function createCell(text, className) {
+        var td = document.createElement('td');
+        td.className = className;
+        td.textContent = text;
+        return td;
+      }
+
+      function renderTable() {
+        var query = searchInput.value.trim().toLowerCase();
+        var selectedCategory = categorySelect.value;
+
+        var filtered = stockItems.filter(function (item) {
+          var matchesCategory = selectedCategory === 'All' || item.category === selectedCategory;
+          if (!matchesCategory) return false;
+          if (!query) return true;
+
+          var haystack = (
+            item.brand + ' ' +
+            item.salt + ' ' +
+            item.category + ' ' +
+            item.packSize + ' ' +
+            item.status
+          ).toLowerCase();
+
+          return haystack.indexOf(query) !== -1;
+        });
+
+        tableBody.innerHTML = '';
+
+        if (filtered.length === 0) {
+          var emptyRow = document.createElement('tr');
+          var emptyCell = document.createElement('td');
+          emptyCell.colSpan = 6;
+          emptyCell.className = 'px-4 py-8 text-center text-sm text-slate-600';
+          emptyCell.textContent = 'No stock entries match your current search or category filter.';
+          emptyRow.appendChild(emptyCell);
+          tableBody.appendChild(emptyRow);
+        } else {
+          filtered.forEach(function (item) {
+            var tr = document.createElement('tr');
+            tr.className = 'transition-colors hover:bg-slate-50';
+
+            var thBrand = document.createElement('th');
+            thBrand.scope = 'row';
+            thBrand.className = 'whitespace-nowrap px-4 py-3.5 font-semibold text-slate-900';
+            thBrand.textContent = item.brand;
+            tr.appendChild(thBrand);
+
+            tr.appendChild(createCell(item.salt, 'whitespace-nowrap px-4 py-3.5 text-slate-700'));
+            tr.appendChild(createCell(item.category, 'whitespace-nowrap px-4 py-3.5 text-slate-700'));
+            tr.appendChild(createCell(item.packSize, 'whitespace-nowrap px-4 py-3.5 text-slate-700'));
+
+            var statusTd = document.createElement('td');
+            statusTd.className = 'whitespace-nowrap px-4 py-3.5';
+            var badge = document.createElement('span');
+            if (item.status === 'In Stock') {
+              badge.className = 'inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800';
+            } else {
+              badge.className = 'inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800';
+            }
+            badge.textContent = item.status;
+            statusTd.appendChild(badge);
+            tr.appendChild(statusTd);
+
+            tr.appendChild(createCell(item.mrp, 'whitespace-nowrap px-4 py-3.5 text-right font-mono font-semibold text-slate-900'));
+
+            tableBody.appendChild(tr);
+          });
+        }
+
+        resultsCountEl.textContent =
+          'Showing ' + filtered.length + ' of ' + stockItems.length + ' placeholder stock entries';
+      }
+
+      searchInput.addEventListener('input', renderTable);
+      categorySelect.addEventListener('change', renderTable);
+      resetBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        categorySelect.value = 'All';
+        renderTable();
+        searchInput.focus();
+      });
+
+      renderTable();
+
+      // Billing Counter QR Code setup pointing to window.location.href
+      var currentUrl = window.location.href;
+      var qrTargetUrlEl = document.getElementById('qr-target-url');
+      var qrImgEl = document.getElementById('counter-qr-img');
+      var qrFallbackEl = document.getElementById('counter-qr-fallback');
+
+      if (qrTargetUrlEl) {
+        qrTargetUrlEl.textContent = currentUrl;
+      }
+
+      if (qrImgEl && qrFallbackEl) {
+        function showFallbackQr() {
+          qrImgEl.classList.add('hidden');
+          qrFallbackEl.classList.remove('hidden');
+          qrFallbackEl.classList.add('flex');
+        }
+
+        qrImgEl.addEventListener('error', showFallbackQr);
+        qrImgEl.src =
+          'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=' +
+          encodeURIComponent(currentUrl);
+      }
+
+      // Print Counter Standee button
+      var printBtn = document.getElementById('print-standee-btn');
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
